@@ -1,0 +1,758 @@
+/* ====================================
+   CADASTRO.CSS - ESTILOS MODERNOS
+   ==================================== */
+
+@font-face {
+    font-family: P01;
+    src: url('fonts/Product Sans Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: Cooper;
+    src: url('fonts/Cooper-Black.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #1a1a1a;
+    min-height: 100vh;
+}
+
+/* ====================================
+   BANNER DO TOPO
+   ==================================== */
+.image-container {
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.top-banner img {
+    width: 100%;
+    display: block;
+}
+
+/* ====================================
+   CONTAINER PRINCIPAL
+   ==================================== */
+.cadastro-container {
+    max-width: 800px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ====================================
+   CARD PRINCIPAL
+   ==================================== */
+.cadastro-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    padding: 3rem 2.5rem;
+    animation: fadeInUp 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Borda decorativa */
+.cadastro-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #AB0827 0%, #d41a3f 100%);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ====================================
+   LOGO E TÍTULOS
+   ==================================== */
+.logo {
+    display: block;
+    max-width: 180px;
+    margin: 0 auto 2rem;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cadastro-title {
+    font-family: Cooper;
+    font-size: 2em;
+    font-weight: 800;
+    color: #AB0827;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #AB0827, #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cadastro-subtitle {
+    text-align: center;
+    color: #6c757d;
+    font-size: 1em;
+    margin-bottom: 2.5rem;
+}
+
+/* ====================================
+   ALERTAS
+   ==================================== */
+.alert {
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.95em;
+    font-weight: 500;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-error {
+    background: #fff5f5;
+    color: #c92a2a;
+    border: 2px solid #ffc9c9;
+}
+
+.alert-error i {
+    font-size: 1.3em;
+}
+
+.alert-success {
+    background: #f0fff4;
+    color: #2f9e44;
+    border: 2px solid #b2f2bb;
+}
+
+.alert-success i {
+    font-size: 1.3em;
+}
+
+/* ====================================
+   INDICADOR DE ETAPAS
+   ==================================== */
+.steps-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding: 0 1rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.step.active .step-number {
+    background: linear-gradient(135deg, #AB0827 0%, #d41a3f 100%);
+    color: white;
+    border-color: #AB0827;
+    box-shadow: 0 4px 15px rgba(171, 8, 39, 0.3);
+    transform: scale(1.1);
+}
+
+.step.completed .step-number {
+    background: #d4edda;
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.step.completed .step-number::before {
+    content: '✓';
+}
+
+.step-label {
+    font-size: 0.85em;
+    color: #6c757d;
+    font-weight: 500;
+    text-align: center;
+}
+
+.step.active .step-label {
+    color: #AB0827;
+    font-weight: 700;
+}
+
+.step-line {
+    height: 3px;
+    background: #e9ecef;
+    flex: 1;
+    margin: 0 0.5rem;
+    position: relative;
+    top: -10px;
+}
+
+/* ====================================
+   FIELDSETS E LEGENDAS
+   ==================================== */
+.step-content {
+    display: none;
+    animation: fadeInSlide 0.5s ease-out;
+}
+
+.step-content.active {
+    display: block;
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+legend {
+    font-family: Cooper;
+    font-weight: 700;
+    font-size: 1.4em;
+    color: #AB0827;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 3px solid #AB0827;
+    width: 100%;
+}
+
+/* ====================================
+   GRUPOS DE INPUT
+   ==================================== */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    font-size: 0.95em;
+    color: #333;
+}
+
+label i {
+    color: #AB0827;
+    font-size: 1.1em;
+}
+
+/* ====================================
+   INPUTS E SELECT
+   ==================================== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    font-size: 1em;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+select:focus {
+    border-color: #AB0827;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(171, 8, 39, 0.1);
+    transform: translateY(-2px);
+}
+
+input:hover:not(:focus),
+select:hover:not(:focus) {
+    border-color: #bbb;
+    background: white;
+}
+
+input::placeholder {
+    color: #adb5bd;
+}
+
+/* Estados de validação */
+input.error,
+select.error {
+    border-color: #dc3545 !important;
+    background: #fff5f5 !important;
+}
+
+input.success,
+select.success {
+    border-color: #28a745 !important;
+    background: #f0fff4 !important;
+}
+
+/* ====================================
+   WRAPPER DE SENHA
+   ==================================== */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #AB0827;
+}
+
+.toggle-password i {
+    font-size: 1.2em;
+}
+
+/* ====================================
+   FORÇA DA SENHA
+   ==================================== */
+.password-strength {
+    margin-top: 1rem;
+}
+
+.strength-bar {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.strength-text {
+    font-size: 0.85em;
+    color: #6c757d;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ====================================
+   BOTÕES
+   ==================================== */
+.btn-next,
+.btn-prev,
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', Arial, sans-serif;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-next,
+.btn-submit {
+    background: linear-gradient(135deg, #AB0827 0%, #d41a3f 100%);
+    color: white;
+    width: 100%;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(171, 8, 39, 0.4);
+    background: linear-gradient(135deg, #900620 0%, #AB0827 100%);
+}
+
+.btn-next:active,
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+.btn-prev {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+}
+
+.btn-prev:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(108, 117, 125, 0.4);
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+}
+
+.btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* ====================================
+   LINKS
+   ==================================== */
+.links-container {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #e9ecef;
+    text-align: center;
+}
+
+.link-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #6c757d;
+    text-decoration: none;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+}
+
+.link-secondary:hover {
+    color: #AB0827;
+    gap: 0.7rem;
+}
+
+.link-secondary strong {
+    color: #AB0827;
+}
+
+.link-secondary i {
+    font-size: 1.1em;
+}
+
+/* ====================================
+   MODO CONTRASTE
+   ==================================== */
+.contraste body {
+    background: #121212 !important;
+}
+
+.contraste .cadastro-card {
+    background: #1e1e1e !important;
+    border: 1px solid #333 !important;
+}
+
+.contraste .cadastro-title {
+    color: #f0f0f0 !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.contraste .cadastro-subtitle,
+.contraste label,
+.contraste .strength-text {
+    color: #ccc !important;
+}
+
+.contraste legend {
+    color: #f0f0f0 !important;
+    border-bottom-color: #AB0827 !important;
+}
+
+.contraste input,
+.contraste select {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste input:focus,
+.contraste select:focus {
+    border-color: #AB0827 !important;
+    background: #333 !important;
+}
+
+.contraste .step-number {
+    background: #333 !important;
+    color: #ccc !important;
+}
+
+.contraste .step.active .step-number {
+    background: linear-gradient(135deg, #AB0827 0%, #d41a3f 100%) !important;
+    color: white !important;
+}
+
+.contraste .step-line {
+    background: #333 !important;
+}
+
+.contraste .alert-error {
+    background: #2a1616 !important;
+    border-color: #6b2020 !important;
+    color: #ff6b6b !important;
+}
+
+.contraste .alert-success {
+    background: #162a16 !important;
+    border-color: #206b20 !important;
+    color: #69db7c !important;
+}
+
+.contraste .link-secondary {
+    color: #aaa !important;
+}
+
+.contraste .link-secondary:hover {
+    color: #AB0827 !important;
+}
+
+.contraste .links-container {
+    border-top-color: #333 !important;
+}
+
+/* ====================================
+   RESPONSIVIDADE - MOBILE
+   ==================================== */
+@media (max-width: 768px) {
+    .cadastro-container {
+        margin-top: 1.5rem;
+        padding: 0 1rem 3rem;
+    }
+
+    .cadastro-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .logo {
+        max-width: 140px;
+        margin-bottom: 1.5rem;
+    }
+
+    .cadastro-title {
+        font-size: 1.6em;
+    }
+
+    .cadastro-subtitle {
+        font-size: 0.9em;
+        margin-bottom: 2rem;
+    }
+
+    .steps-indicator {
+        padding: 0 0.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+    }
+
+    .step-label {
+        font-size: 0.75em;
+    }
+
+    .step-line {
+        margin: 0 0.3rem;
+    }
+
+    legend {
+        font-size: 1.2em;
+        margin-bottom: 1.2rem;
+    }
+
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group {
+        margin-bottom: 1.2rem;
+    }
+
+    label {
+        font-size: 0.9em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="password"],
+    select {
+        padding: 0.8rem 1rem;
+        font-size: 0.95em;
+    }
+
+    .btn-next,
+    .btn-prev,
+    .btn-submit {
+        padding: 0.9rem 1.5rem;
+        font-size: 0.95em;
+    }
+
+    .btn-row {
+        grid-template-columns: 1fr;
+    }
+
+    .alert {
+        padding: 0.9rem 1rem;
+        font-size: 0.9em;
+    }
+}
+
+/* ====================================
+   RESPONSIVIDADE - TABLET
+   ==================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .cadastro-container {
+        margin-top: 1.8rem;
+        padding: 0 2rem 4rem;
+    }
+
+    .cadastro-card {
+        padding: 2.5rem 2rem;
+    }
+}
+
+/* ====================================
+   ANIMAÇÕES ADICIONAIS
+   ==================================== */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+button.loading {
+    position: relative;
+    color: transparent;
+}
+
+button.loading::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 50%;
+    left: 50%;
+    margin-left: -9px;
+    margin-top: -9px;
+    border: 3px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ====================================
+   TRANSIÇÕES SUAVES
+   ==================================== */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+select,
+button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}

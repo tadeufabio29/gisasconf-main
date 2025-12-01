@@ -1,0 +1,459 @@
+/* ====================================
+   ENDERECOS.CSS - PADRONIZADO
+   ==================================== */
+
+/* 1. Reset e Base (usa variáveis do styles.css) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+/* 2. Container Principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Cabeçalho da Página */
+.page-header {
+    padding: 2rem 0 1.5rem 0;
+    background: var(--light-bg);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* 3.1 Botão de Voltar */
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.back-button svg {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+    stroke-width: 2.5;
+    fill: none;
+}
+
+/* 3.2 Título da Página */
+.page-title {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary-color), #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-grow: 1;
+}
+
+/* 4. Alertas */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    color: white;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* 5. Card do Formulário */
+.address-form-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-card);
+    border-left: 6px solid var(--primary-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.address-form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--primary-gradient);
+}
+
+.address-form-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* 6. Título do Formulário */
+.form-title {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 7. Grupo de Formulário */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1em;
+    font-family: 'Poppins', Arial, sans-serif;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(171, 8, 39, 0.1);
+}
+
+/* 8. Botão Salvar */
+.btn-save {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(171, 8, 39, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-save:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+/* 9. Título da Seção */
+.section-title {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+}
+
+/* 10. Grid de Endereços */
+.addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+}
+
+/* 11. Card de Endereço */
+.address-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    border-left: 6px solid var(--primary-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+.address-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--primary-gradient);
+}
+
+.address-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Animação escalonada */
+.address-card:nth-child(1) { animation-delay: 0.1s; }
+.address-card:nth-child(2) { animation-delay: 0.2s; }
+.address-card:nth-child(3) { animation-delay: 0.3s; }
+.address-card:nth-child(4) { animation-delay: 0.4s; }
+.address-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* 12. Texto do Endereço */
+.address-text {
+    color: var(--text-dark);
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+}
+
+.address-card small {
+    color: var(--text-light);
+    font-size: 0.85em;
+}
+
+/* 13. Botão Deletar */
+.btn-delete {
+    display: inline-block;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+.btn-delete:active {
+    transform: translateY(0);
+}
+
+/* 14. Mensagem de Vazio */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    grid-column: 1 / -1;
+    color: var(--text-light);
+    font-size: 1.1em;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* 15. Modo Contraste */
+.contraste {
+    background: #121212 !important;
+}
+
+.contraste .page-header {
+    background: #1e1e1e !important;
+    border-bottom: 2px solid #333 !important;
+}
+
+.contraste .page-title {
+    color: #f0f0f0 !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.contraste .address-form-card,
+.contraste .address-card,
+.contraste .empty-state {
+    background: #2a2a2a !important;
+    border-left-color: #f0f0f0 !important;
+}
+
+.contraste .form-title,
+.contraste .section-title {
+    color: #f0f0f0 !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.contraste .form-group label,
+.contraste .address-text {
+    color: #f0f0f0 !important;
+}
+
+.contraste .form-group input {
+    background: #1e1e1e !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste .form-group input:focus {
+    border-color: #f0f0f0 !important;
+}
+
+.contraste .empty-state {
+    color: #ccc !important;
+}
+
+/* 16. Responsividade - Mobile */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .address-form-card {
+        padding: 1.5rem;
+    }
+
+    .form-title {
+        font-size: 1.3em;
+    }
+
+    .section-title {
+        font-size: 1.5em;
+    }
+
+    .addresses-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .btn-save {
+        font-size: 1em;
+        padding: 0.9rem 1.5rem;
+    }
+}
+
+/* 17. Responsividade - Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .addresses-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+/* 18. Responsividade - Desktop */
+@media (min-width: 1025px) {
+    .container {
+        padding: 2rem 3rem;
+    }
+
+    .section-title {
+        font-size: 2em;
+    }
+
+    .addresses-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}

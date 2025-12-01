@@ -1,0 +1,580 @@
+/* ====================================
+   MINHA_CONTA.CSS - ESTILOS MODERNOS
+   ==================================== */
+
+/* 1. Cabeçalho da Página */
+.page-header {
+    padding: 2rem 0 1.5rem 0;
+    background: var(--light-bg);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Botão de Voltar */
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.back-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.back-button svg {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+    stroke-width: 2.5;
+    fill: none;
+}
+
+/* Título da Página */
+.page-title {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary-color), #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-grow: 1;
+}
+
+/* 2. Container Principal */
+.container-main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    padding-bottom: 100px;
+}
+
+/* 3. Alertas */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.2rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95em;
+    animation: slideInFromLeft 0.3s ease-out;
+    box-shadow: var(--shadow-card);
+}
+
+.alert svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+}
+
+/* 4. Seção de Perfil */
+.profile-section {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: var(--primary-gradient);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    color: white;
+    box-shadow: var(--shadow-hover);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    transition: var(--transition-smooth);
+}
+
+.profile-avatar:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.profile-avatar svg {
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.profile-name {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-email {
+    font-size: 1em;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+}
+
+/* 5. Seções da Conta */
+.account-section {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-card);
+    border: 2px solid var(--border-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.account-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--primary-gradient);
+    transform: scaleY(0);
+    transition: transform 0.4s ease;
+}
+
+.account-section:hover::before {
+    transform: scaleY(1);
+}
+
+.account-section:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.section-title {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.section-title i {
+    font-size: 1.5em;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 6. Formulários */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+    font-size: 0.95em;
+}
+
+.form-group label i {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: var(--light-bg);
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(171, 8, 39, 0.1);
+    transform: translateY(-2px);
+}
+
+/* 7. Campo de Senha com Botão */
+.password-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input input {
+    padding-right: 3.5rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    padding: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+    background: rgba(171, 8, 39, 0.05);
+}
+
+.toggle-password i {
+    font-size: 1.2em;
+}
+
+.help-text {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85em;
+    color: var(--text-light);
+}
+
+/* 8. Botões */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 1rem;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(171, 8, 39, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(171, 8, 39, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary i {
+    font-size: 1.2em;
+}
+
+/* 9. Seção de Informações (Somente Leitura) */
+.info-only {
+    background: var(--light-bg);
+    border: 2px dashed var(--border-color);
+}
+
+.info-only:hover {
+    transform: none;
+}
+
+.info-only::before {
+    display: none;
+}
+
+.info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    background: white;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+.info-item:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-card);
+}
+
+.info-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+
+.info-label i {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+.info-value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* 10. Animações de Entrada */
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.profile-section {
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+.account-section {
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+.account-section:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.account-section:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.account-section:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* 11. Modo Contraste */
+.contraste .profile-section {
+    background: #1e1e1e !important;
+    border: 2px solid #333 !important;
+}
+
+.contraste .profile-name,
+.contraste .profile-email {
+    color: #f0f0f0 !important;
+}
+
+.contraste .account-section {
+    background: #1e1e1e !important;
+    border-color: #333 !important;
+}
+
+.contraste .section-title {
+    color: #f0f0f0 !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.contraste .form-group label {
+    color: #f0f0f0 !important;
+}
+
+.contraste .form-group input,
+.contraste .form-group select {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste .form-group input:focus,
+.contraste .form-group select:focus {
+    background: #333 !important;
+    border-color: var(--primary-color) !important;
+}
+
+.contraste .info-only {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+}
+
+.contraste .info-item {
+    background: #1e1e1e !important;
+    border-color: #444 !important;
+}
+
+.contraste .info-label {
+    color: #999 !important;
+}
+
+.contraste .info-value {
+    color: #f0f0f0 !important;
+}
+
+/* 12. Responsividade - Mobile */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 1rem;
+    }
+
+    .page-title {
+        font-size: 1.5em;
+    }
+
+    .container-main {
+        padding: 1.5rem 1rem;
+        padding-bottom: 100px;
+    }
+    
+    .profile-section {
+        padding: 2rem 1rem;
+    }
+    
+    .profile-name {
+        font-size: 1.5em;
+    }
+    
+    .profile-email {
+        font-size: 0.9em;
+    }
+    
+    .account-section {
+        padding: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.2em;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95em;
+    }
+}
+
+/* 13. Responsividade - Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container-main {
+        padding: 2rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 14. Loading State */
+.btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+    position: relative;
+}
+
+.btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 15. Input Focus Animation */
+.form-group input:focus,
+.form-group select:focus {
+    animation: inputFocus 0.3s ease;
+}
+
+@keyframes inputFocus {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}

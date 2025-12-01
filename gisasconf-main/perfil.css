@@ -1,0 +1,385 @@
+/* ====================================
+   PERFIL.CSS - ESTILOS MODERNOS
+   ==================================== */
+
+/* 1. Reset e Estrutura Base */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--light-bg);
+}
+
+/* 2. Header */
+header img {
+    width: 100%;
+    display: block;
+}
+
+/* 3. Container Principal */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 6rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* 4. Seção de Perfil */
+.perfil {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: var(--primary-gradient);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    color: white;
+    box-shadow: var(--shadow-hover);
+    position: relative;
+    overflow: hidden;
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+.perfil::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.perfil p {
+    font-size: 1.2em;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.perfil-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.perfil-item svg {
+    width: 100px;
+    height: 100px;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: var(--transition-smooth);
+}
+
+.perfil-item svg:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+/* 5. Menu de Opções */
+.menu-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* 6. Item do Menu */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+}
+
+/* Barra lateral colorida */
+.menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--primary-gradient);
+    transform: scaleY(0);
+    transition: transform 0.4s ease;
+}
+
+.menu-item:hover::before {
+    transform: scaleY(1);
+}
+
+.menu-item:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.menu-item i {
+    font-size: 2em;
+    color: var(--primary-color);
+    transition: var(--transition-smooth);
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-item:hover i {
+    transform: scale(1.1);
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.menu-item > div {
+    flex: 1;
+}
+
+.menu-item h3 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1.1em;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.menu-item a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+
+.menu-item:hover a {
+    color: var(--primary-color);
+}
+
+/* 7. Seção de Sair */
+.sair {
+    margin-top: 1rem;
+}
+
+#botao-sair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1.1rem;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #ff3b3b 0%, #c40000 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 8px 25px rgba(255, 59, 59, 0.3);
+    text-decoration: none;
+}
+
+#botao-sair:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 59, 59, 0.4);
+    background: linear-gradient(135deg, #c40000 0%, #8b0000 100%);
+}
+
+#botao-sair:active {
+    transform: translateY(-1px);
+}
+
+#botao-sair i {
+    font-size: 1.2em;
+}
+
+/* 8. Animações de Entrada */
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.menu-item {
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+.menu-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.menu-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.menu-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.menu-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.menu-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.menu-item:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+/* 9. Modo Contraste */
+.contraste main {
+    background: #121212 !important;
+}
+
+.contraste .perfil {
+    background: #1e1e1e !important;
+    border: 2px solid #333 !important;
+}
+
+.contraste .perfil p {
+    color: #f0f0f0 !important;
+}
+
+.contraste .menu-item {
+    background: #1e1e1e !important;
+    border-color: #333 !important;
+}
+
+.contraste .menu-item h3 {
+    color: #f0f0f0 !important;
+}
+
+.contraste .menu-item a {
+    color: #999 !important;
+}
+
+.contraste .menu-item:hover a {
+    color: var(--primary-color) !important;
+}
+
+/* 10. Responsividade - Mobile */
+@media (max-width: 768px) {
+    main {
+        padding: 1.5rem 1rem 6rem 1rem;
+        gap: 1.5rem;
+    }
+
+    .perfil {
+        padding: 2rem 1rem;
+    }
+
+    .perfil p {
+        font-size: 1em;
+    }
+
+    .perfil-item svg {
+        width: 80px;
+        height: 80px;
+        padding: 1.2rem;
+    }
+
+    .menu-opcoes {
+        gap: 1rem;
+    }
+
+    .menu-item {
+        padding: 1.2rem;
+        gap: 1rem;
+    }
+
+    .menu-item i {
+        font-size: 1.5em;
+    }
+
+    .menu-item h3 {
+        font-size: 1em;
+    }
+
+    .menu-item a {
+        font-size: 0.85em;
+    }
+
+    #botao-sair {
+        font-size: 1em;
+        padding: 1rem;
+    }
+}
+
+/* 11. Responsividade - Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    main {
+        padding: 2rem;
+    }
+
+    .menu-opcoes {
+        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+    }
+}
+
+/* 12. Responsividade - Desktop */
+@media (min-width: 1025px) {
+    .menu-opcoes {
+        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        gap: 2rem;
+    }
+
+    .menu-item {
+        padding: 1.8rem;
+    }
+}
+
+/* 13. Loading State */
+.menu-item.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.menu-item.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}

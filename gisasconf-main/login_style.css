@@ -1,0 +1,435 @@
+/* ====================================
+   LOGIN_STYLE.CSS - PADRONIZADO
+   ==================================== */
+
+/* 1. Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Container da Imagem */
+.image-container {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.top-banner {
+    width: 100%;
+    display: block;
+}
+
+.top-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* 3. Container do Login */
+.login-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 4. Card do Login */
+.login-card {
+    background: white;
+    border-radius: 25px;
+    padding: 3rem 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--primary-gradient);
+}
+
+/* 5. Logo */
+.logo {
+    display: block;
+    margin: 0 auto 2rem;
+    max-width: 180px;
+    height: auto;
+    animation: logoEntry 0.8s ease-out;
+}
+
+@keyframes logoEntry {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 6. Títulos */
+.login-title {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-color), #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-subtitle {
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 0.95em;
+}
+
+/* 7. Alertas */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert i {
+    font-size: 1.3em;
+}
+
+.alert-error {
+    background: #fee;
+    color: #c0392b;
+    border-left: 4px solid #e74c3c;
+}
+
+.alert-success {
+    background: #efffef;
+    color: #229954;
+    border-left: 4px solid #27ae60;
+}
+
+/* 8. Grupos de Input */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.input-group label i {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1em;
+    font-family: 'Poppins', Arial, sans-serif;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(171, 8, 39, 0.1);
+}
+
+/* 9. Password Wrapper */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+    padding: 0.5rem;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+/* 10. Botão de Login */
+.btn-login {
+    width: 100%;
+    padding: 1.1rem 2rem;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(171, 8, 39, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/* 11. Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--text-light);
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.divider span {
+    padding: 0 1rem;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* 12. Links Container */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.link-secondary,
+.link-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+}
+
+.link-secondary {
+    color: var(--primary-color);
+    background: #fafafa;
+    border: 2px solid #f0f0f0;
+}
+
+.link-secondary:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.link-primary {
+    color: var(--text-dark);
+    background: linear-gradient(135deg, #fff3f3, #ffe8e8);
+    border: 2px solid rgba(171, 8, 39, 0.1);
+}
+
+.link-primary:hover {
+    background: linear-gradient(135deg, #ffe8e8, #ffd8d8);
+    transform: translateY(-2px);
+}
+
+.link-primary strong {
+    color: var(--primary-color);
+}
+
+/* 13. Modo Contraste */
+.contraste {
+    background: #121212 !important;
+}
+
+.contraste .login-card {
+    background: #2a2a2a !important;
+    border-left-color: #f0f0f0 !important;
+}
+
+.contraste .login-title {
+    color: #f0f0f0 !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.contraste .login-subtitle {
+    color: #ccc !important;
+}
+
+.contraste .input-group label {
+    color: #f0f0f0 !important;
+}
+
+.contraste .input-group input {
+    background: #1e1e1e !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste .input-group input:focus {
+    border-color: #f0f0f0 !important;
+}
+
+.contraste .toggle-password {
+    color: #ccc !important;
+}
+
+.contraste .toggle-password:hover {
+    color: #f0f0f0 !important;
+}
+
+.contraste .link-secondary {
+    background: #1e1e1e !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste .link-primary {
+    background: #1e1e1e !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste .divider::before,
+.contraste .divider::after {
+    border-bottom-color: #444 !important;
+}
+
+/* 14. Responsividade - Mobile */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 1rem;
+    }
+
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .logo {
+        max-width: 150px;
+        margin-bottom: 1.5rem;
+    }
+
+    .login-title {
+        font-size: 1.5em;
+    }
+
+    .login-subtitle {
+        font-size: 0.9em;
+    }
+
+    .btn-login {
+        font-size: 1em;
+        padding: 1rem 1.5rem;
+    }
+}
+
+/* 15. Responsividade - Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .login-card {
+        max-width: 450px;
+    }
+}
+
+/* 16. Responsividade - Desktop */
+@media (min-width: 1025px) {
+    .login-card {
+        max-width: 500px;
+        padding: 3.5rem 3rem;
+    }
+
+    .logo {
+        max-width: 200px;
+    }
+
+    .login-title {
+        font-size: 2em;
+    }
+}

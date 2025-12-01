@@ -1,0 +1,497 @@
+/* ====================================
+   CONFIGURACOES.CSS - PADRONIZADO
+   ==================================== */
+
+/* 1. Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+/* 2. Container Principal */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Cabeçalho */
+.page-header {
+    padding: 2rem 0 1.5rem 0;
+    background: var(--light-bg);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.back-button svg {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+    stroke-width: 2.5;
+    fill: none;
+}
+
+.page-title {
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary-color), #d41a3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-grow: 1;
+}
+
+/* 4. Alertas */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    color: white;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* 5. Cards de Configuração */
+.config-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-card);
+    border-left: 6px solid var(--primary-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.config-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--primary-gradient);
+}
+
+.config-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* 6. Título do Card */
+.config-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.3em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.config-title i {
+    font-size: 1.2em;
+}
+
+/* 7. Conteúdo do Card */
+.config-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.config-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #fafafa;
+    border-radius: 15px;
+    transition: var(--transition-smooth);
+}
+
+.config-item:hover {
+    background: #f0f0f0;
+}
+
+.config-item.clickable {
+    cursor: pointer;
+}
+
+.config-item.clickable:hover {
+    transform: translateX(5px);
+}
+
+.config-item h4 {
+    color: var(--text-dark);
+    font-size: 1em;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.config-item p {
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+
+/* 8. Controles de Fonte */
+.font-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-font {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(171, 8, 39, 0.3);
+}
+
+.btn-font:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-hover);
+}
+
+#font-size-display {
+    font-weight: 700;
+    color: var(--primary-color);
+    min-width: 50px;
+    text-align: center;
+}
+
+/* 9. Switch Toggle */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background: var(--primary-gradient);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* 10. Formulários */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1em;
+    font-family: 'Poppins', Arial, sans-serif;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(171, 8, 39, 0.1);
+}
+
+/* 11. Botões */
+.btn-save {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(171, 8, 39, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1rem;
+}
+
+.btn-save:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* 12. Zona de Perigo */
+.danger-zone {
+    border-left-color: #e74c3c;
+}
+
+.danger-zone::before {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.danger-zone .config-title {
+    color: #e74c3c;
+}
+
+.warning-box {
+    background: #fff3cd;
+    border-left: 4px solid #ff9800;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.warning-box p {
+    color: #856404;
+    margin-bottom: 0.5rem;
+}
+
+.warning-box p:last-child {
+    margin-bottom: 0;
+}
+
+.btn-delete-account {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1rem;
+}
+
+.btn-delete-account:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+/* 13. Modo Contraste */
+.contraste {
+    background: #121212 !important;
+}
+
+.contraste .page-header {
+    background: #1e1e1e !important;
+}
+
+.contraste .page-title {
+    color: #f0f0f0 !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.contraste .config-card {
+    background: #2a2a2a !important;
+}
+
+.contraste .config-title,
+.contraste .config-item h4 {
+    color: #f0f0f0 !important;
+}
+
+.contraste .config-item {
+    background: #1e1e1e !important;
+}
+
+.contraste .config-item p {
+    color: #ccc !important;
+}
+
+.contraste .form-group input {
+    background: #1e1e1e !important;
+    border-color: #444 !important;
+    color: #f0f0f0 !important;
+}
+
+.contraste .warning-box {
+    background: #3a3a00 !important;
+    border-left-color: #ffcc00 !important;
+}
+
+.contraste .warning-box p {
+    color: #ffeb3b !important;
+}
+
+/* 14. Responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .config-card {
+        padding: 1.5rem;
+    }
+
+    .config-title {
+        font-size: 1.1em;
+    }
+
+    .config-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .config-item h4 {
+        font-size: 0.95em;
+    }
+
+    .config-item p {
+        font-size: 0.85em;
+    }
+
+    .font-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .switch {
+        align-self: flex-end;
+    }
+}
